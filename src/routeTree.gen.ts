@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as FreeRouteImport } from './routes/free'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as LiveRouteImport } from './routes/live'
+import { Route as MoviesRouteImport } from './routes/movies'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SubscriptionsRouteImport } from './routes/subscriptions'
+import { Route as TvShowsRouteImport } from './routes/tv-shows'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeRoute = FreeRouteImport.update({
+  id: '/free',
+  path: '/free',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveRoute = LiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoviesRoute = MoviesRouteImport.update({
+  id: '/movies',
+  path: '/movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SportsRoute = SportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscriptionsRoute = SubscriptionsRouteImport.update({
+  id: '/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsRoute = TvShowsRouteImport.update({
+  id: '/tv-shows',
+  path: '/tv-shows',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRoute
+  '/free': typeof FreeRoute
+  '/games': typeof GamesRoute
+  '/join': typeof JoinRoute
+  '/live': typeof LiveRoute
+  '/movies': typeof MoviesRoute
+  '/news': typeof NewsRoute
+  '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/tv-shows': typeof TvShowsRoute
+  '/watchlist': typeof WatchlistRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRoute
+  '/free': typeof FreeRoute
+  '/games': typeof GamesRoute
+  '/join': typeof JoinRoute
+  '/live': typeof LiveRoute
+  '/movies': typeof MoviesRoute
+  '/news': typeof NewsRoute
+  '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/tv-shows': typeof TvShowsRoute
+  '/watchlist': typeof WatchlistRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/categories': typeof CategoriesRoute
+  '/free': typeof FreeRoute
+  '/games': typeof GamesRoute
+  '/join': typeof JoinRoute
+  '/live': typeof LiveRoute
+  '/movies': typeof MoviesRoute
+  '/news': typeof NewsRoute
+  '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/tv-shows': typeof TvShowsRoute
+  '/watchlist': typeof WatchlistRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/categories'
+    | '/free'
+    | '/games'
+    | '/join'
+    | '/live'
+    | '/movies'
+    | '/news'
+    | '/search'
+    | '/sports'
+    | '/subscriptions'
+    | '/tv-shows'
+    | '/watchlist'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/categories'
+    | '/free'
+    | '/games'
+    | '/join'
+    | '/live'
+    | '/movies'
+    | '/news'
+    | '/search'
+    | '/sports'
+    | '/subscriptions'
+    | '/tv-shows'
+    | '/watchlist'
+  id:
+    | '__root__'
+    | '/'
+    | '/categories'
+    | '/free'
+    | '/games'
+    | '/join'
+    | '/live'
+    | '/movies'
+    | '/news'
+    | '/search'
+    | '/sports'
+    | '/subscriptions'
+    | '/tv-shows'
+    | '/watchlist'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CategoriesRoute: typeof CategoriesRoute
+  FreeRoute: typeof FreeRoute
+  GamesRoute: typeof GamesRoute
+  JoinRoute: typeof JoinRoute
+  LiveRoute: typeof LiveRoute
+  MoviesRoute: typeof MoviesRoute
+  NewsRoute: typeof NewsRoute
+  SearchRoute: typeof SearchRoute
+  SportsRoute: typeof SportsRoute
+  SubscriptionsRoute: typeof SubscriptionsRoute
+  TvShowsRoute: typeof TvShowsRoute
+  WatchlistRoute: typeof WatchlistRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free': {
+      id: '/free'
+      path: '/free'
+      fullPath: '/free'
+      preLoaderRoute: typeof FreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live': {
+      id: '/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movies': {
+      id: '/movies'
+      path: '/movies'
+      fullPath: '/movies'
+      preLoaderRoute: typeof MoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sports': {
+      id: '/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscriptions': {
+      id: '/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/subscriptions'
+      preLoaderRoute: typeof SubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows': {
+      id: '/tv-shows'
+      path: '/tv-shows'
+      fullPath: '/tv-shows'
+      preLoaderRoute: typeof TvShowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CategoriesRoute: CategoriesRoute,
+  FreeRoute: FreeRoute,
+  GamesRoute: GamesRoute,
+  JoinRoute: JoinRoute,
+  LiveRoute: LiveRoute,
+  MoviesRoute: MoviesRoute,
+  NewsRoute: NewsRoute,
+  SearchRoute: SearchRoute,
+  SportsRoute: SportsRoute,
+  SubscriptionsRoute: SubscriptionsRoute,
+  TvShowsRoute: TvShowsRoute,
+  WatchlistRoute: WatchlistRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

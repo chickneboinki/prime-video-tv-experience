@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Keep shared TV navigation in the root layout and reusable browsing views in `src/components/prime`; each content section has its own TanStack route so navigation and deep links remain independent.
+- Use a static catalog with CDN asset pointers for this UI mockup; do not imply playable films, live streams, or real subscription purchases.
