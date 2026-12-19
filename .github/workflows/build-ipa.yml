@@ -1,0 +1,56 @@
+name: Build iPhone IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'src/**', 'android/web/artwork-*', 'package.json', 'bun.lock', '.github/workflows/build-ipa.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.10'
+      - name: Install web dependencies
+        run: bun install --frozen-lockfile
+      - name: Bundle the existing pages
+        run: bunx vite build --config ios/web/vite.config.ts
+      - name: Compile the iPhone and iPad app
+        run: |
+          set -euo pipefail
+          APP=build/Payload/TVExperience.app
+          mkdir -p "$APP"
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          xcrun --sdk iphoneos swiftc -parse-as-library -O \
+            -target arm64-apple-ios16.0 -sdk "$SDK" -module-name TVExperience \
+            ios/App/App.swift -o "$APP/TVExperience"
+          plutil -lint ios/App/Info.plist
+          cp ios/App/Info.plist "$APP/Info.plist"
+          printf 'APPL????' > "$APP/PkgInfo"
+          cp -R ios/build/web "$APP/web"
+          test -f "$APP/web/index.html"
+          icon() { sips -z "$1" "$1" ios/App/icon-1024.png --out "$APP/$2" >/dev/null; }
+          icon 120 'AppIcon60x60@2x.png'
+          icon 180 'AppIcon60x60@3x.png'
+          icon 152 'AppIcon76x76@2x~ipad.png'
+          icon 167 'AppIcon83.5x83.5@2x~ipad.png'
+          # Placeholder signature only; the sideloading tool signs with the owner's Apple ID.
+          codesign --force --sign - "$APP"
+          (cd build && zip -qry ../TV-Experience-iOS.ipa Payload)
+          unzip -l TV-Experience-iOS.ipa | tail -n 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TV-Experience-iOS-IPA
+          path: TV-Experience-iOS.ipa
+          if-no-files-found: error
+          retention-days: 30

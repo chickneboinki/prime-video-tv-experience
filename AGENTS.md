@@ -34,3 +34,4 @@ use the editor.
 - Use a static catalog with CDN asset pointers for this UI mockup; do not imply playable films, live streams, or real subscription purchases.
 - Keep the Fire TV shell under `android/`, reusing `src/router.tsx` and the generated route tree in its standalone Vite entry; do not duplicate pages or introduce another router, so TV and web remain visually aligned.
 - Compile the personal sideload APK through GitHub Actions with local bundled UI and a restricted HTTPS WebView origin; no native JS bridge or repository credentials are exposed to the APK.
+- Keep the iPhone/iPad sideload shell under `ios/`, mirroring the Fire TV shell: a standalone Vite entry that reuses `src/router.tsx` and the generated route tree, and one Swift file compiled with `swiftc` on a GitHub Actions macOS runner into an unsigned IPA; no Xcode project, native bridge or signing credentials, so the pages stay shared and nothing secret lives in the repo.

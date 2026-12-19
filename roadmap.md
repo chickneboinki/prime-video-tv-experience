@@ -1,5 +1,6 @@
 # Current tasks
-- [ ] Create and compile the Apple sideload IPA through GitHub Actions — waiting for the user's iPhone/iPad versus Apple TV choice before selecting the Apple app structure.
+- [x] Compile the iPhone/iPad sideload IPA through GitHub Actions and provide its download: https://raw.githubusercontent.com/chickneboinki/prime-video-tv-experience/main/downloads/TV-Experience-iOS.ipa (not yet installed on a real iPhone).
+- [ ] Unused phone app starter under `expo/` was added by mistake; removing an app is not supported yet, so it stays empty.
 - [x] Package existing pages in an offline Android TV shell.
 - [x] Add and check remote navigation, Select, and Back.
 - [x] Add GitHub APK compilation and installation instructions.
