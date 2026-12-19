@@ -23,6 +23,8 @@ For a phone-only transfer, use a trusted file-transfer app you already use to co
 Use the remote direction ring to move between controls, Select to open pages or title details, and Back to close details or go back a page. Back on Home exits. Focused search uses the Android on-screen keyboard. The full 1280px desktop layout scales to the TV's display.
 
 ## Development
+The APK build uses the identical original public images listed in `android/web/artwork-sources.json`, rather than authenticated preview links. Existing CDN pointers remain unchanged for the website.
+
 ```sh
 bun install --frozen-lockfile
 bunx vite build --config android/web/vite.config.ts

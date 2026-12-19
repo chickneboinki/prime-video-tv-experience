@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const exec = promisify(execFile);
-const origin = 'https://id-preview--1db62b4e-1a89-42f2-849e-dcc93889a7e5.lovable.app';
 type Pointer = { asset_id: string; original_filename: string; url: string; content_type: string; size: number };
 const filename = (p: Pointer) => `${p.asset_id}-${basename(p.original_filename)}`;
 /** Materialize existing CDN pointers into generated APK assets, never source files. */
@@ -16,6 +15,7 @@ export function bundledArtwork(): Plugin {
     enforce: 'pre',
     async buildStart() {
       const directory = resolve(import.meta.dirname, '../../src/assets');
+      const sources: Record<string, string> = JSON.parse(await readFile(resolve(import.meta.dirname, 'artwork-sources.json'), 'utf8'));
       const cache = resolve(tmpdir(), 'prime-tv-artwork');
       await mkdir(cache, { recursive: true });
       const files = (await readdir(directory)).filter(f => f.endsWith('.asset.json'));
@@ -26,7 +26,11 @@ export function bundledArtwork(): Plugin {
           const pointer: Pointer = JSON.parse(await readFile(path, 'utf8'));
           pointers.set(path, pointer);
           const target = resolve(cache, filename(pointer));
-          await exec('curl', ['--fail', '--location', '--silent', '--show-error', '--max-time', '60', '--output', target, new URL(pointer.url, origin).href]);
+          const source = sources[pointer.original_filename];
+          if (!source || !source.startsWith('https://image.tmdb.org/t/p/')) {
+            throw new Error(`Missing public artwork source: ${file}`);
+          }
+          await exec('curl', ['--fail', '--location', '--silent', '--show-error', '--max-time', '60', '--output', target, source]);
           const binary = await readFile(target);
           if (binary.length !== pointer.size || binary[0] !== 0xff || binary[1] !== 0xd8) {
             throw new Error(`Artwork download was not the expected JPEG: ${file}`);
