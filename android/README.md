@@ -1,6 +1,6 @@
 # TV Experience Demo — Fire TV APK
 
-This is an installable Android TV shell of the existing UI, not the official Amazon Prime Video app. The same TanStack route tree, pages, artwork, and shared styles are bundled in the APK. No website publication is needed. The build downloads the existing artwork into the APK, so the demo runs offline after installation. Streaming, purchases, and live schedules remain mockups.
+This is an installable Android TV shell of the existing UI, not the official Amazon Prime Video app. The same TanStack route tree, pages, artwork, and shared styles are bundled in the APK. No website publication is needed. Verified artwork is included locally, so compilation does not depend on an image service and the demo runs offline after installation. Streaming, purchases, and live schedules remain mockups.
 
 ## Download
 Open this repository's **Actions → Build Fire TV APK**, choose the latest successful run, and download **TV-Experience-Fire-TV-APK** under Artifacts. Unzip it to obtain **TV-Experience-Fire-TV.apk**. Artifacts require GitHub sign-in; this is not a direct Downloader URL. The workflow can also be started with **Run workflow**.
@@ -23,7 +23,7 @@ For a phone-only transfer, use a trusted file-transfer app you already use to co
 Use the remote direction ring to move between controls, Select to open pages or title details, and Back to close details or go back a page. Back on Home exits. Focused search uses the Android on-screen keyboard. The full 1280px desktop layout scales to the TV's display.
 
 ## Development
-The APK build uses the identical original public images listed in `android/web/artwork-sources.json`, rather than authenticated preview links. Existing CDN pointers remain unchanged for the website.
+The APK build uses verified original public images from `android/web/artwork-sources.json`, packaged in `android/web/artwork-bundle.json.gz`, rather than authenticated preview links or live CDN downloads. Existing CDN pointers remain unchanged for the website.
 
 ```sh
 bun install --frozen-lockfile
