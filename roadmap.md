@@ -2,4 +2,4 @@
 - [x] Package existing pages in an offline Android TV shell.
 - [x] Add and check remote navigation, Select, and Back.
 - [x] Add GitHub APK compilation and installation instructions.
-- [ ] Finish GitHub APK compilation and obtain its download. GitHub access is confirmed; packaging now uses verified local artwork.
+- [x] Finish GitHub APK compilation and obtain its download. APK compiled and uploaded successfully: https://github.com/chickneboinki/prime-video-tv-experience/actions/runs/50419610570/artifacts/17280971363 (GitHub sign-in required; expires January 18, 2027).
