@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Prime Video TV Experience",
+    "slug": "p1db62b4e1a8942f2849edcc93889a7e5",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p1db62b4e1a8942f2849edcc93889a7e5",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.primevideotvexperience.g96nrk"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.primevideotvexperience.g96nrk"
+    }
+  }
+}
