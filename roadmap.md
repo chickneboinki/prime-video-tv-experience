@@ -1,4 +1,5 @@
 # Current tasks
+- [ ] Create and compile the Apple sideload IPA through GitHub Actions — waiting for the user's iPhone/iPad versus Apple TV choice before selecting the Apple app structure.
 - [x] Package existing pages in an offline Android TV shell.
 - [x] Add and check remote navigation, Select, and Back.
 - [x] Add GitHub APK compilation and installation instructions.
