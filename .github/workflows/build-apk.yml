@@ -1,0 +1,49 @@
+name: Build Fire TV APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'src/**', 'package.json', 'bun.lock', '.github/workflows/build-apk.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fire-tv-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.10'
+      - name: Install web dependencies
+        run: bun install --frozen-lockfile
+      - name: Check TV navigation
+        run: bun run test -- --maxWorkers=2
+      - name: Bundle the existing TV pages
+        run: bunx vite build --config android/web/vite.config.ts
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android platform
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compile installable demo APK
+        run: gradle -p android assembleDebug --no-daemon --max-workers=2
+      - name: Name the download
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk TV-Experience-Fire-TV.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TV-Experience-Fire-TV-APK
+          path: TV-Experience-Fire-TV.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -32,3 +32,5 @@ use the editor.
 ## App structure
 - Keep shared TV navigation in the root layout and reusable browsing views in `src/components/prime`; each content section has its own TanStack route so navigation and deep links remain independent.
 - Use a static catalog with CDN asset pointers for this UI mockup; do not imply playable films, live streams, or real subscription purchases.
+- Keep the Fire TV shell under `android/`, reusing `src/router.tsx` and the generated route tree in its standalone Vite entry; do not duplicate pages or introduce another router, so TV and web remain visually aligned.
+- Compile the personal sideload APK through GitHub Actions with local bundled UI and a restricted HTTPS WebView origin; no native JS bridge or repository credentials are exposed to the APK.

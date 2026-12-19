@@ -1,5 +1,5 @@
 # Current tasks
-- [x] Recreate TV navigation and featured title layout from the video.
-- [x] Populate Home, Movies, TV Shows, Live TV, and supporting browse pages.
-- [x] Add title details, search, carousel navigation, and demo viewing interactions.
-- [x] Check the app and save the completed work.
+- [x] Package existing pages in an offline Android TV shell.
+- [x] Add and check remote navigation, Select, and Back.
+- [x] Add GitHub APK compilation and installation instructions.
+- [ ] Send packaging to GitHub and obtain the compiled APK.
