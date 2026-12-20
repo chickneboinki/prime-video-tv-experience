@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { PrimeShell } from "../components/prime/prime-shell";
+import { BirchShell } from "../components/birchflix/Shell";
 
 function NotFoundComponent() {
   return (
@@ -82,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Prime Video TV" },
-      { name: "description", content: "Discover your next great watch in a Prime Video TV interface demo." },
+      { title: "Birchflix" },
+      { name: "description", content: "Browse movies and TV shows on Birchflix." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Prime Video TV" },
-      { property: "og:description", content: "Discover movies, series, and live channels in a TV-style browsing experience." },
+      { property: "og:title", content: "Birchflix" },
+      { property: "og:description", content: "Browse movies and TV shows on Birchflix." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -97,6 +97,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -125,7 +131,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <PrimeShell><Outlet /></PrimeShell>
+      <BirchShell>
+        <Outlet />
+      </BirchShell>
     </QueryClientProvider>
   );
 }

@@ -1,15 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Browse } from "@/components/prime/browse";
+import { useBirchNavigate } from "@/components/birchflix/navigate";
+import { SearchPage } from "@/components/birchflix/SearchPage";
 
 export const Route = createFileRoute("/search")({
- head: () => ({ meta: [
- { title: "Search | Prime Video TV" },
- { name: "description", content: "Explore search in the Prime Video television interface demo." },
- { property: "og:title", content: "Search | Prime Video TV" },
- { property: "og:description", content: "Explore search with movies, shows, and interactive title previews." },
- { property: "og:type", content: "website" },
- { name: "twitter:card", content: "summary_large_image" },
- ] }),
- component: Page,
+  validateSearch: (search: Record<string, unknown>): { q?: string } => {
+    const q = search["q"];
+    return typeof q === "string" && q ? { q } : {};
+  },
+  head: () => ({
+    meta: [
+      { title: "Search | Birchflix" },
+      { name: "description", content: "Search movies and TV shows on Birchflix." },
+      { property: "og:title", content: "Search | Birchflix" },
+      { property: "og:description", content: "Search movies and TV shows on Birchflix." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Page,
 });
-function Page() { return <Browse section="Search" />; }
+
+function Page() {
+  const onNavigate = useBirchNavigate();
+  const { q } = Route.useSearch();
+  return <SearchPage query={q ?? ""} onNavigate={onNavigate} />;
+}

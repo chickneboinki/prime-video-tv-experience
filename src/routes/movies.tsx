@@ -1,15 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Browse } from "@/components/prime/browse";
+import { useBirchNavigate } from "@/components/birchflix/navigate";
+import { BrowsePage } from "@/components/birchflix/BrowsePage";
 
 export const Route = createFileRoute("/movies")({
- head: () => ({ meta: [
- { title: "Movies | Prime Video TV" },
- { name: "description", content: "Explore movies in the Prime Video television interface demo." },
- { property: "og:title", content: "Movies | Prime Video TV" },
- { property: "og:description", content: "Explore movies with movies, shows, and interactive title previews." },
- { property: "og:type", content: "website" },
- { name: "twitter:card", content: "summary_large_image" },
- ] }),
- component: Page,
+  head: () => ({
+    meta: [
+      { title: "Movies | Birchflix" },
+      { name: "description", content: "Popular and top rated movies on Birchflix." },
+      { property: "og:title", content: "Movies | Birchflix" },
+      { property: "og:description", content: "Popular and top rated movies on Birchflix." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Page,
 });
-function Page() { return <Browse section="Movies" />; }
+
+function Page() {
+  const onNavigate = useBirchNavigate();
+  return <BrowsePage type="movie" onNavigate={onNavigate} />;
+}
